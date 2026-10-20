@@ -48,6 +48,20 @@
       "repo": "caramelotech/qa-labs",
       "branch": "main",
       "notesDir": "notes"
+    },
+    {
+      "slug": "go",
+      "label": "Go Labs",
+      "repo": "caramelotech/go-labs",
+      "branch": "main",
+      "notesDir": "notes"
+    },
+    {
+      "slug": "rust",
+      "label": "Rust Labs",
+      "repo": "caramelotech/rust-labs",
+      "branch": "main",
+      "notesDir": "notes"
     }
   ]
 }
