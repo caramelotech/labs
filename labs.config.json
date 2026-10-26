@@ -62,6 +62,20 @@
       "repo": "caramelotech/rust-labs",
       "branch": "main",
       "notesDir": "notes"
+    },
+    {
+      "slug": "python",
+      "label": "Python Labs",
+      "repo": "caramelotech/python-labs",
+      "branch": "main",
+      "notesDir": "notes"
+    },
+    {
+      "slug": "scala",
+      "label": "Scala Labs",
+      "repo": "caramelotech/scala-labs",
+      "branch": "main",
+      "notesDir": "notes"
     }
   ]
 }
