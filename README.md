@@ -1,12 +1,12 @@
 # Caramelo Labs
 
-Site central dos **labs do Caramelo Tech** - repositório hub que reúne e publica as notas de todos os labs (AI Labs, Java Labs, Web Dev Labs, etc.) em um único site com Astro + Starlight.
+Site que reúne as notas de estudo de todos os labs da Caramelo Tech, como AI Labs, Java Labs e Web Dev Labs. É feito com Astro e Starlight.
 
-Acesse: https://caramelotech.com.br/labs
+Veja no ar: https://caramelotech.com.br/labs/
 
 ## Como funciona
 
-Este repositório contém apenas a **estrutura do site** (Astro, Starlight, estilos, deploy). As notas ficam em repositórios de conteúdo separados, que contêm apenas Markdown puro - sem frontmatter, sem dependências, sem build.
+Aqui fica só a **estrutura do site**. As notas ficam no repositório de cada lab, em Markdown puro.
 
 ```
 labs (hub)                repositórios de conteúdo
@@ -88,12 +88,20 @@ O conteúdo buscado (`src/content/docs/<lab>/`, `labs-sidebar.generated.json`, `
 - Imagens ficam junto das notas (ex: `notes/secao/assets/img.png`) e são referenciadas com caminho relativo: `![alt](./assets/img.png)`
 - Frontmatter continua sendo aceito, se a nota precisar de campos extras (ex: `description`, `tags`)
 
-## Sobre o Caramelo Tech
+## Como contribuir
 
-O Caramelo Tech é uma iniciativa focada em aprendizado prático de tecnologia.
+O [guia de contribuição](https://github.com/caramelotech/.github/blob/main/.github/CONTRIBUTING.md) da Caramelo Tech mostra o caminho do fork ao pull request.
 
-Aqui você não apenas lê - você constrói.
+Este repositório recebe mudanças no site. Para corrigir ou criar uma nota, abra o PR no repositório do lab, como o [ai-labs](https://github.com/caramelotech/ai-labs).
+
+Antes de abrir o PR aqui, confira se o build passa:
+
+```bash
+npm run fetch && npm run build
+```
 
 ## Licença
 
-MIT
+[MIT](LICENSE)
+
+Um projeto [Caramelo Tech](https://caramelotech.com.br).
