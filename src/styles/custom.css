@@ -1,43 +1,141 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
 
-/* -------------------------------------------------------
-   Dark theme
-   bg:      hsl(30 15% 8%)   →  --sl-color-black
-   surface: hsl(30 12% 12%)  →  --sl-color-gray-6
-   accent:  hsl(40 90% 55%)  →  --sl-color-accent
-   -------------------------------------------------------- */
-:root[data-theme='dark'] {
-  --sl-color-accent-low:  hsl(30, 40%, 14%);
-  --sl-color-accent:      hsl(40, 90%, 55%);
-  --sl-color-accent-high: hsl(40, 95%, 72%);
-  --sl-color-white:       hsl(40, 30%, 92%);
-  --sl-color-gray-1:      hsl(30, 20%, 84%);
-  --sl-color-gray-2:      hsl(30, 15%, 64%);
-  --sl-color-gray-3:      hsl(30, 12%, 42%);
-  --sl-color-gray-4:      hsl(30, 12%, 27%);
-  --sl-color-gray-5:      hsl(30, 12%, 19%);
-  --sl-color-gray-6:      hsl(30, 12%, 12%);
-  --sl-color-black:       hsl(30, 15%, 8%);
+/* Cores da marca (tokens.css) nas variáveis do Starlight. Os --ct-* já mudam com
+   o tema, então um bloco só atende o claro e o escuro. */
+:root {
+  --sl-color-white:  var(--ct-texto);
+  --sl-color-gray-1: var(--ct-texto);
+  --sl-color-gray-2: var(--ct-texto-suave);
+  --sl-color-gray-3: var(--ct-texto-suave);
+  --sl-color-gray-4: var(--ct-borda-campo);
+  --sl-color-gray-5: var(--ct-linha);
+  --sl-color-gray-6: var(--ct-superficie);
+  --sl-color-gray-7: var(--ct-superficie);
+  --sl-color-black:  var(--ct-fundo);
+
+  --sl-color-text:           var(--ct-texto);
+  --sl-color-text-accent:    var(--ct-link);
+  --sl-color-text-invert:    var(--ct-fundo);
+  --sl-color-bg-inline-code: var(--ct-superficie);
+  --sl-color-hairline:       var(--ct-linha);
+  --sl-color-hairline-light: var(--ct-linha);
+
+  /* Mar: cor de apoio, também usada nos avisos "note" */
+  --sl-color-accent-low:  color-mix(in srgb, var(--ct-destaque) 12%, var(--ct-fundo));
+  --sl-color-accent:      var(--ct-destaque);
+  --sl-color-accent-high: var(--ct-destaque);
+  --sl-color-blue-low:    var(--sl-color-accent-low);
+  --sl-color-blue:        var(--ct-destaque);
+  --sl-color-blue-high:   var(--ct-destaque);
+
+  /* Avisos: tip (purple), caution (orange) e danger (red) */
+  --sl-color-purple-low:  color-mix(in srgb, var(--ct-sucesso) 12%, var(--ct-fundo));
+  --sl-color-purple:      var(--ct-sucesso);
+  --sl-color-purple-high: var(--ct-sucesso);
+  --sl-color-green-low:   var(--sl-color-purple-low);
+  --sl-color-green:       var(--ct-sucesso);
+  --sl-color-green-high:  var(--ct-sucesso);
+  --sl-color-orange-low:  color-mix(in srgb, var(--ct-acao) 14%, var(--ct-fundo));
+  --sl-color-orange:      var(--ct-acao);
+  --sl-color-orange-high: var(--ct-link);
+  --sl-color-red-low:     color-mix(in srgb, var(--ct-erro) 12%, var(--ct-fundo));
+  --sl-color-red:         var(--ct-erro);
+  --sl-color-red-high:    var(--ct-erro);
 }
 
-/* -------------------------------------------------------
-   Light theme
-   bg:      hsl(40 30% 96%)  →  --sl-color-black (invertido)
-   text:    hsl(30 15% 12%)  →  --sl-color-white (invertido)
-   accent:  hsl(40 90% 45%)
-   -------------------------------------------------------- */
-:root[data-theme='light'] {
-  --sl-color-accent-low:  hsl(40, 90%, 92%);
-  --sl-color-accent:      hsl(40, 90%, 45%);
-  --sl-color-accent-high: hsl(35, 80%, 30%);
-  --sl-color-white:       hsl(30, 15%, 12%);
-  --sl-color-gray-1:      hsl(30, 10%, 18%);
-  --sl-color-gray-2:      hsl(30, 10%, 34%);
-  --sl-color-gray-3:      hsl(30, 10%, 50%);
-  --sl-color-gray-4:      hsl(40, 15%, 73%);
-  --sl-color-gray-5:      hsl(40, 20%, 87%);
-  --sl-color-gray-6:      hsl(40, 25%, 94%);
-  --sl-color-black:       hsl(40, 30%, 98%);
+::backdrop {
+  --sl-color-backdrop-overlay: rgb(23 20 17 / 0.66);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ct-destaque);
+}
+
+/* Caramelo em pouca área: ação principal, item ativo e, abaixo, ícones dos cartões */
+.sl-link-button.primary,
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:is(:hover, :focus) {
+  background-color: var(--ct-acao);
+  border-color: var(--ct-acao);
+  color: var(--ct-sobre-acao);
+}
+
+.sl-link-button.primary:hover {
+  background-color: #FFBC3D; /* hover do botão no manual da marca */
+}
+
+/* Cartão da marca: separa do fundo pela cor, sem borda */
+.card {
+  border: 0;
+  border-radius: var(--ct-raio-g);
+  background-color: var(--ct-superficie);
+}
+
+.card .icon {
+  border-color: var(--ct-acao);
+  background-color: var(--ct-acao);
+  color: var(--ct-sobre-acao);
+}
+
+/* A linha padrão (gray-5) não chega a 3:1 em borda de campo */
+button[data-open-modal] {
+  border-color: var(--ct-borda-campo);
+}
+
+#starlight__search {
+  --pagefind-ui-border: var(--ct-borda-campo);
+}
+
+/* Diagramas Mermaid. O !important vence o <style> com #id que cada SVG traz.
+   shortcut: gantt e gitGraph ficam com a cor padrão, cobrir se passarem de poucas notas. */
+pre.mermaid[data-processed] {
+  background-color: var(--ct-superficie) !important;
+}
+
+pre.mermaid :is(.node, .statediagram-state) :is(rect, circle, ellipse, polygon, path),
+pre.mermaid :is(rect.actor, .labelBox, .activation0, .activation1, .activation2) {
+  fill: var(--ct-fundo) !important;
+  stroke: var(--ct-destaque) !important;
+}
+
+pre.mermaid .cluster rect {
+  fill: color-mix(in srgb, var(--ct-linha) 45%, var(--ct-superficie)) !important;
+  stroke: var(--ct-borda-campo) !important;
+}
+
+pre.mermaid .note {
+  fill: color-mix(in srgb, var(--ct-acao) 14%, var(--ct-fundo)) !important;
+  stroke: var(--ct-acao) !important;
+}
+
+pre.mermaid :is(.flowchart-link, .relationshipLine, .transition, .messageLine0, .messageLine1, .loopLine, .actor-line) {
+  stroke: var(--ct-texto-suave) !important;
+}
+
+pre.mermaid .er {
+  stroke: var(--ct-texto-suave) !important;
+}
+
+pre.mermaid .er circle {
+  fill: var(--ct-superficie) !important;
+}
+
+pre.mermaid :is(.arrowMarkerPath, marker:is([id$='arrowhead'], [id$='crosshead'], [id$='barbEnd']) path, .state-start) {
+  fill: var(--ct-texto-suave) !important;
+  stroke: var(--ct-texto-suave) !important;
+}
+
+pre.mermaid :is(.edgeLabel, .edgeLabel p, .edgeLabel rect, .labelBkg) {
+  fill: var(--ct-superficie) !important;
+  background-color: var(--ct-superficie) !important;
+}
+
+pre.mermaid :is(.label, .label span, .nodeLabel, .edgeLabel, .cluster-label span) {
+  color: var(--ct-texto) !important;
+}
+
+pre.mermaid :is(text.actor, text.actor > tspan, .messageText, .noteText, .noteText > tspan, .labelText, .labelText > tspan, .loopText, .loopText > tspan) {
+  fill: var(--ct-texto) !important;
 }
 
 /* Fontes */
