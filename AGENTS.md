@@ -17,18 +17,15 @@ Estrutura:
 ## Comandos Essenciais
 
 ```bash
-npm install          # instalar dependências
 npm run fetch        # clonar labs do GitHub e montar o conteúdo
-npm run fetch:local  # copiar de clones locais irmãos (../<slug>)
+npm run fetch:local  # copiar de clones locais irmãos (../<nome-do-repo>, ex: ../ai-labs)
 npm run dev          # servidor local em localhost:4321 (rode um fetch antes)
-npm run build        # build para produção
-npm run preview      # preview do build gerado
+npm run build        # falha se alguma nota gerar frontmatter inválido
 ```
 
 ## Regras Importantes
 
 - **Notas não são editadas aqui.** O conteúdo em `src/content/docs/<lab>/` é gerado pelo fetch e sobrescrito a cada execução. Para alterar notas, edite o repositório de conteúdo do lab correspondente.
-- Somente `src/content/docs/index.mdx` e `src/content/docs/404.md` pertencem a este repositório.
 - A sidebar não é editada em `astro.config.mjs` - ela vem de `labs.config.json` (ordem dos labs) e do `sidebar.json` de cada repositório de conteúdo (seções internas).
 - O `base: "/labs"` em `astro.config.mjs` não pode mudar (corresponde ao sub-path do GitHub Pages).
 
@@ -47,17 +44,12 @@ npm run preview      # preview do build gerado
    }
    ```
    O `slug` define a URL (`/labs/<slug>/`). Convenção: nome do repositório sem o sufixo `-labs` (repo `ai-labs` → slug `ai`).
-2. Opcional: adicionar `LinkCard` do lab em `src/content/docs/index.mdx`
+2. Opcional: adicionar `Card` com `LinkButton` do lab em `src/content/docs/index.mdx`
 3. O repositório de conteúdo precisa ter `notes/` e, opcionalmente, `sidebar.json` e o workflow `notify-hub.yml` (ver README)
 
 ### Testar o site com conteúdo real
 
-```bash
-npm run fetch        # ou fetch:local, se houver clones irmãos
-npm run build
-```
-
-O build falha se alguma nota gerar frontmatter inválido - a mensagem de erro do Astro indica o arquivo.
+Rode um fetch e depois o build. Se o build falhar por causa de uma nota, a mensagem do Astro indica o arquivo.
 
 ## Convenções de conteúdo (valem para os repositórios de conteúdo)
 
