@@ -1,0 +1,32 @@
+---
+// Override do PageTitle do Starlight: mostra de qual lab é a nota, para quem
+// chega direto nela pela busca.
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+import { findLab } from "../labs";
+
+const { id } = Astro.locals.starlightRoute;
+const lab = findLab(id);
+---
+
+{
+  lab && id !== lab.slug && (
+    <nav aria-label="Lab desta nota">
+      <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/${lab.slug}/`}>{lab.label}</a>
+    </nav>
+  )
+}
+<Default><slot /></Default>
+
+<style>
+  a {
+    display: inline-block;
+    padding-block: var(--ct-e1);
+    color: var(--ct-link);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+
+  nav + :global(h1) {
+    margin-top: 0;
+  }
+</style>

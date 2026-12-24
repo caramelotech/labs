@@ -1,91 +1,44 @@
 ---
-title: Caramelo Labs 🧪
-description: Espaço de aprendizado prático do Caramelo Tech.
+title: Aprenda tecnologia fazendo
+description: Notas de estudo abertas da Caramelo Tech, com exemplos, exercícios e projetos para aprender programação fazendo.
 template: splash
 hero:
-  tagline: Aprenda fazendo. Explore conceitos, exemplos e projetos práticos de programação.
+  title: Aprenda tecnologia fazendo, com a matilha por perto
+  tagline: Os labs são as notas de estudo da Caramelo Tech. A gente explica o conceito do básico ao avançado, e você pratica com exemplos, exercícios e projetos.
+  image:
+    light: ../../assets/caramelo.svg
+    dark: ../../assets/caramelo-contorno.svg
+    alt: Mascote da Caramelo Tech, um vira-lata caramelo de headphone
+  actions:
+    - text: Escolher um lab
+      link: "#escolha-um-lab"
+      icon: down-arrow
 sidebar:
   hidden: true
 ---
 
-import { Card, CardGrid, LinkButton } from "@astrojs/starlight/components";
+import { Steps } from "@astrojs/starlight/components";
+import LabsList from "../../components/LabsList.astro";
 
-<CardGrid stagger>
-  <Card title="🤖 AI">
-    Do funcionamento dos LLMs à engenharia de prompt e agentes de IA.
-    <LinkButton href="/labs/ai/" icon="right-arrow" variant="minimal">
-      Acessar o lab
-    </LinkButton>
-  </Card>
-  <Card title="🧩 Clojure">
-    Programação funcional com Clojure: coleções imutáveis, concorrência e testes.
-    <LinkButton href="/labs/clojure/" icon="right-arrow" variant="minimal">
-      Acessar o lab
-    </LinkButton>
-  </Card>
-  <Card title="☕ Java">
-    Da base da linguagem a APIs com Spring Boot prontas para produção.
-    <LinkButton href="/labs/java/" icon="right-arrow" variant="minimal">
-      Acessar o lab
-    </LinkButton>
-  </Card>
-  <Card title="🐹 Go">
-    Software simples, rápido e concorrente com Go.
-    <LinkButton href="/labs/go/" icon="right-arrow" variant="minimal">
-      Acessar o lab
-    </LinkButton>
-  </Card>
-  <Card title="🦀 Rust">
-    Desempenho e segurança de memória com Rust.
-    <LinkButton href="/labs/rust/" icon="right-arrow" variant="minimal">
-      Acessar o lab
-    </LinkButton>
-  </Card>
-  <Card title="🐍 Python">
-    Da base da linguagem a APIs com FastAPI e Django prontas para produção.
-    <LinkButton href="/labs/python/" icon="right-arrow" variant="minimal">
-      Acessar o lab
-    </LinkButton>
-  </Card>
-  <Card title="🔺 Scala">
-    Orientação a objetos e programação funcional com Scala 3, Cats e ZIO.
-    <LinkButton href="/labs/scala/" icon="right-arrow" variant="minimal">
-      Acessar o lab
-    </LinkButton>
-  </Card>
-  <Card title="🌐 Web Dev">
-    Do HTML e CSS ao React, APIs, bancos de dados e system design.
-    <LinkButton href="/labs/web-dev/" icon="right-arrow" variant="minimal">
-      Acessar o lab
-    </LinkButton>
-  </Card>
-  <Card title="📊 Data">
-    Ciência, análise e engenharia de dados, com projetos para o portfólio.
-    <LinkButton href="/labs/data/" icon="right-arrow" variant="minimal">
-      Acessar o lab
-    </LinkButton>
-  </Card>
-  <Card title="✅ QA">
-    Mentalidade de tester, TDD, BDD e automação de testes com Playwright.
-    <LinkButton href="/labs/qa/" icon="right-arrow" variant="minimal">
-      Acessar o lab
-    </LinkButton>
-  </Card>
-</CardGrid>
+## Escolha um lab
 
-### 📚 O que você encontra em cada lab
+<LabsList />
 
-<CardGrid>
-  <Card title="Notas" icon="open-book">
-    Conceitos explicados de forma clara e progressiva, do básico ao avançado.
-  </Card>
-  <Card title="Exemplos" icon="rocket">
-    Código funcional e comentado para ver os conceitos na prática.
-  </Card>
-  <Card title="Exercícios" icon="pencil">
-    Desafios para consolidar o aprendizado com a mão na massa.
-  </Card>
-  <Card title="Projetos" icon="star">
-    Projetos completos para aplicar tudo que foi aprendido.
-  </Card>
-</CardGrid>
+## Como estudar por aqui
+
+Todo lab segue o mesmo caminho, e você pode parar e voltar quando quiser.
+
+<Steps>
+
+1. **Leia a nota.** Cada uma trata de um assunto. A barra lateral mostra a ordem, da base ao avançado.
+2. **Rode o exemplo.** O código fica no repositório do lab, na pasta `examples/`.
+3. **Faça os exercícios.** Eles ficam na seção Prática de cada lab.
+4. **Monte um projeto.** Na mesma seção, há ideias para juntar o que você aprendeu.
+
+</Steps>
+
+## Encontrou um erro?
+
+Clique em "Editar esta nota no GitHub", no fim da nota, e proponha a correção. Corrigir uma vírgula também conta. Seu pull request, que é o pedido para incluir a mudança, fica público com seu nome.
+
+Se for a sua primeira vez, o [guia de contribuição](https://github.com/caramelotech/.github/blob/main/.github/CONTRIBUTING.md) mostra o caminho.

@@ -1,0 +1,140 @@
+---
+// Lista os labs de labs.config.json agrupados por área. Lab sem área conhecida
+// cai em "Mais labs", para nenhum ficar de fora da home.
+import { getCollection } from "astro:content";
+import config from "../../labs.config.json";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const docs = await getCollection("docs");
+
+const labs = config.labs.map((lab) => ({
+  ...lab,
+  notes: docs.filter(({ id }) => id.startsWith(`${lab.slug}/`)).length,
+}));
+
+const known = config.areas.map(({ slug }) => slug);
+const groups = [
+  ...config.areas.map((area) => ({
+    ...area,
+    labs: labs.filter((lab) => lab.area === area.slug),
+  })),
+  {
+    label: "Mais labs",
+    hint: "",
+    labs: labs.filter((lab) => !known.includes(lab.area)),
+  },
+].filter((group) => group.labs.length > 0);
+---
+
+<div class="areas not-content">
+  {
+    groups.map((group) => (
+      <section>
+        <div class="area">
+          <h3>{group.label}</h3>
+          {group.hint && <p>{group.hint}</p>}
+        </div>
+        <ul role="list">
+          {group.labs.map((lab) => (
+            <li>
+              <a href={`${base}/${lab.slug}/`}>
+                <span class="name">{lab.label}</span>
+                <span class="notes">
+                  {lab.notes} {lab.notes === 1 ? "nota" : "notas"}
+                </span>
+                {lab.description && <span class="description">{lab.description}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .areas {
+    display: grid;
+    gap: var(--ct-e12);
+    margin-top: var(--ct-e8);
+  }
+
+  h3 {
+    color: var(--ct-texto);
+    font-size: var(--ct-titulo-p);
+    line-height: 1.25;
+  }
+
+  .area p {
+    margin-top: var(--ct-e2);
+    max-width: 45ch;
+    color: var(--ct-texto-suave);
+    line-height: 1.6;
+  }
+
+  ul {
+    margin-top: var(--ct-e4);
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ct-linha);
+  }
+
+  li {
+    border-bottom: 1px solid var(--ct-linha);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--ct-e1) var(--ct-e4);
+    align-items: baseline;
+    padding: var(--ct-e3);
+    color: var(--ct-texto);
+    text-decoration: none;
+    line-height: 1.5;
+    transition: background-color 150ms ease-out;
+  }
+
+  a:hover {
+    background-color: var(--ct-superficie);
+  }
+
+  .name {
+    color: var(--ct-link);
+    font-size: var(--ct-texto-g);
+    font-weight: 600;
+  }
+
+  a:hover .name {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .notes {
+    color: var(--ct-texto-suave);
+    font-size: var(--ct-texto-p);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .description {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 50rem) {
+    section {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: var(--ct-e8);
+    }
+
+    ul {
+      margin-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
+  }
+</style>

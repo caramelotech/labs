@@ -2,7 +2,7 @@
 /**
  * Busca as notas dos repositórios de conteúdo listados em labs.config.json,
  * copia para src/content/docs/<slug>/ e injeta o frontmatter mínimo exigido
- * pelo Starlight (title) nas notas que não o possuem.
+ * pelo Starlight (title) nas notas que não o possuem, além do link de edição.
  *
  * Uso:
  *   node scripts/fetch-content.mjs             # clona os repos do GitHub
@@ -50,7 +50,8 @@ for (const lab of labs) {
   fs.rmSync(dest, { recursive: true, force: true });
   fs.cpSync(notesDir, dest, { recursive: true });
 
-  const total = injectFrontmatter(dest);
+  const editBase = `https://github.com/${lab.repo}/edit/${lab.branch ?? "main"}/${notesDirName}/`;
+  const total = injectFrontmatter(dest, editBase);
   console.log(`[${lab.slug}] ${total} nota(s) copiada(s) para src/content/docs/${lab.slug}/`);
 
   sidebar.push(sidebarEntry(lab, path.join(source, "sidebar.json")));
@@ -79,29 +80,37 @@ function cloneLab(lab) {
   return dest;
 }
 
-/** Garante que todo .md/.mdx copiado tenha `title` no frontmatter. */
-function injectFrontmatter(dir) {
+/** Garante que todo .md/.mdx copiado tenha `title` e `editUrl` no frontmatter. */
+function injectFrontmatter(dir, editBase) {
   let total = 0;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true, recursive: true })) {
     if (!entry.isFile() || !/\.mdx?$/.test(entry.name)) continue;
-    processNote(path.join(entry.parentPath ?? entry.path, entry.name));
+    const file = path.join(entry.parentPath ?? entry.path, entry.name);
+    const relative = path.relative(dir, file).split(path.sep).join("/");
+    processNote(file, editBase + encodeURI(relative));
     total++;
   }
   return total;
 }
 
-function processNote(file) {
+function processNote(file, editUrl) {
   const raw = fs.readFileSync(file, "utf8");
   const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
 
-  // Nota já tem frontmatter com title: não mexe.
-  if (fmMatch && /^\s*title\s*:/m.test(fmMatch[1])) return;
+  const fields = fmMatch ? fmMatch[1].trimEnd() : "";
+  let body = fmMatch ? raw.slice(fmMatch[0].length) : raw;
+  const injected = [];
 
-  const body = fmMatch ? raw.slice(fmMatch[0].length) : raw;
-  const { title, rest } = extractTitle(body, fallbackTitle(file));
-  const extraFields = fmMatch ? fmMatch[1].replace(/\s+$/, "") + "\n" : "";
-  const frontmatter = `---\ntitle: ${JSON.stringify(title)}\n${extraFields}---\n\n`;
-  fs.writeFileSync(file, frontmatter + rest);
+  // Campos que a nota já declara são mantidos.
+  if (!/^\s*title\s*:/m.test(fields)) {
+    const { title, rest } = extractTitle(body, fallbackTitle(file));
+    injected.push(`title: ${JSON.stringify(title)}`);
+    body = rest;
+  }
+  if (!/^\s*editUrl\s*:/m.test(fields)) injected.push(`editUrl: ${JSON.stringify(editUrl)}`);
+
+  const frontmatter = [...injected, fields].filter(Boolean).join("\n");
+  fs.writeFileSync(file, `---\n${frontmatter}\n---\n\n${body}`);
 }
 
 /** Usa o primeiro `# H1` como título e o remove do corpo (o Starlight renderiza o title). */

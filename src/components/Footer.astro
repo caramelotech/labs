@@ -1,0 +1,24 @@
+---
+// Override do Footer do Starlight: acrescenta o caminho para o site da comunidade.
+import Default from "@astrojs/starlight/components/Footer.astro";
+---
+
+<Default><slot /></Default>
+<p>
+  Os labs são um projeto aberto da <a href="https://caramelotech.com.br">Caramelo Tech</a>,
+  comunidade open source de Fortaleza.
+</p>
+
+<style>
+  p {
+    margin-top: var(--ct-e8);
+    padding-top: var(--ct-e4);
+    border-top: 1px solid var(--ct-linha);
+    color: var(--ct-texto-suave);
+    font-size: var(--ct-texto-p);
+  }
+
+  a {
+    color: var(--ct-link);
+  }
+</style>

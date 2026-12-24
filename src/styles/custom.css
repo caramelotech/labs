@@ -51,7 +51,7 @@
   outline: 3px solid var(--ct-destaque);
 }
 
-/* Caramelo em pouca área: ação principal, item ativo e, abaixo, ícones dos cartões */
+/* Caramelo em pouca área: ação principal e item ativo */
 .sl-link-button.primary,
 .sidebar-content a[aria-current='page'],
 .sidebar-content a[aria-current='page']:is(:hover, :focus) {
@@ -60,21 +60,13 @@
   color: var(--ct-sobre-acao);
 }
 
+.sl-link-button {
+  border-radius: var(--ct-raio-m);
+  font-weight: 600;
+}
+
 .sl-link-button.primary:hover {
   background-color: #FFBC3D; /* hover do botão no manual da marca */
-}
-
-/* Cartão da marca: separa do fundo pela cor, sem borda */
-.card {
-  border: 0;
-  border-radius: var(--ct-raio-g);
-  background-color: var(--ct-superficie);
-}
-
-.card .icon {
-  border-color: var(--ct-acao);
-  background-color: var(--ct-acao);
-  color: var(--ct-sobre-acao);
 }
 
 /* A linha padrão (gray-5) não chega a 3:1 em borda de campo */
@@ -90,6 +82,13 @@ button[data-open-modal] {
    shortcut: gantt e gitGraph ficam com a cor padrão, cobrir se passarem de poucas notas. */
 pre.mermaid[data-processed] {
   background-color: var(--ct-superficie) !important;
+  overflow-x: auto;
+  justify-content: safe center;
+}
+
+pre.mermaid[data-processed] svg {
+  flex-shrink: 0;
+  max-width: none;
 }
 
 pre.mermaid :is(.node, .statediagram-state) :is(rect, circle, ellipse, polygon, path),
@@ -145,13 +144,18 @@ pre.mermaid :is(text.actor, text.actor > tspan, .messageText, .noteText, .noteTe
 }
 
 /* Space Grotesk nos títulos */
-.sl-markdown-content h1,
-.sl-markdown-content h2,
-.sl-markdown-content h3,
-.sl-markdown-content h4,
-.sl-markdown-content h5,
-.sl-markdown-content h6,
-.page-title,
+h1,
+.sl-markdown-content :is(h2, h3, h4, h5, h6),
 .site-title span {
   font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* Home e 404: topo mais baixo, para os labs aparecerem logo */
+.hero {
+  padding-block: clamp(1rem, 4vw, 3rem);
+}
+
+.hero h1 {
+  font-size: var(--ct-titulo-g);
+  text-wrap: balance;
 }

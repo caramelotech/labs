@@ -29,12 +29,40 @@ export default defineConfig({
     mermaid({
       theme: "forest",
       autoTheme: true,
+      // Tamanho natural, com rolagem lateral no CSS: encolher para caber deixava
+      // o texto com 4 px no celular.
+      mermaidConfig: {
+        flowchart: { useMaxWidth: false },
+        sequence: { useMaxWidth: false },
+        state: { useMaxWidth: false },
+        er: { useMaxWidth: false },
+      },
     }),
     starlight({
-      title: "Caramelo Tech",
+      title: "Caramelo Labs",
+      logo: {
+        light: "./src/assets/simbolo.svg",
+        dark: "./src/assets/simbolo-escuro.svg",
+      },
       customCss: ["./src/styles/tokens.css", "./src/styles/custom.css"],
-      head: [{ tag: "script", content: syncBrandTheme }],
+      head: [
+        { tag: "script", content: syncBrandTheme },
+        {
+          tag: "meta",
+          attrs: { property: "og:image", content: "https://caramelotech.com.br/labs/og.png" },
+        },
+        {
+          tag: "meta",
+          attrs: {
+            property: "og:image:alt",
+            content: "Caramelo Labs: aprenda tecnologia fazendo. Ao lado, o mascote da Caramelo Tech.",
+          },
+        },
+      ],
+      routeMiddleware: "./src/routeData.ts",
       components: {
+        Footer: "./src/components/Footer.astro",
+        PageTitle: "./src/components/PageTitle.astro",
         Sidebar: "./src/components/Sidebar.astro",
       },
       social: [

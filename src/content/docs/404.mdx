@@ -1,0 +1,28 @@
+---
+title: Página não encontrada
+description: O endereço não existe ou mudou.
+template: splash
+hero:
+  title: Esta página fugiu de casa
+  tagline: O endereço não existe ou mudou. Confira se ele foi digitado certo, use a busca no topo ou escolha um lab abaixo.
+  image:
+    light: ../../assets/caramelo.svg
+    dark: ../../assets/caramelo-contorno.svg
+    alt: Mascote da Caramelo Tech, um vira-lata caramelo de headphone
+  actions:
+    - text: Ver a página inicial
+      link: /labs/
+      icon: right-arrow
+    - text: Avisar sobre link quebrado
+      link: https://github.com/caramelotech/labs/issues/new
+      variant: minimal
+      icon: external
+sidebar:
+  hidden: true
+---
+
+import LabsList from "../../components/LabsList.astro";
+
+## Escolha um lab
+
+<LabsList />

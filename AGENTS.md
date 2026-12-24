@@ -11,8 +11,10 @@ Estrutura:
 - `labs.config.json` - registro dos labs (slug, label, repo, branch, notesDir)
 - `scripts/fetch-content.mjs` - busca notas, injeta frontmatter e gera a sidebar
 - `labs-sidebar.generated.json` - sidebar gerada pelo fetch (ignorada pelo git)
-- `src/content/docs/` - apenas `index.mdx` e `404.md` são versionados; o resto é buscado
+- `src/content/docs/` - apenas `index.mdx` e `404.mdx` são versionados; o resto é buscado
 - `src/styles/custom.css` - customizações visuais
+- `src/styles/tokens.css` - cópia dos tokens da marca (`caramelotech/.github`, pasta `brand/`); não editar aqui
+- `src/components/` - overrides do Starlight e `LabsList.astro`, a lista de labs da home e do 404
 
 ## Comandos Essenciais
 
@@ -40,11 +42,13 @@ npm run build        # falha se alguma nota gerar frontmatter inválido
      "label": "Novo Lab",
      "repo": "caramelotech/novo-labs",
      "branch": "main",
-     "notesDir": "notes"
+     "notesDir": "notes",
+     "area": "linguagens",
+     "description": "O que a pessoa aprende, em uma frase."
    }
    ```
    O `slug` define a URL (`/labs/<slug>/`). Convenção: nome do repositório sem o sufixo `-labs` (repo `ai-labs` → slug `ai`).
-2. Opcional: adicionar `Card` com `LinkButton` do lab em `src/content/docs/index.mdx`
+2. A home lista o lab sozinha. `area` é o `slug` de um item de `areas` no mesmo arquivo; sem ela, o lab aparece em "Mais labs"
 3. O repositório de conteúdo precisa ter `notes/` e, opcionalmente, `sidebar.json` e o workflow `notify-hub.yml` (ver README)
 
 ### Testar o site com conteúdo real

@@ -1,81 +1,120 @@
 {
+  "areas": [
+    {
+      "slug": "web",
+      "label": "Web e qualidade",
+      "hint": "Para criar sites e APIs e garantir que funcionam. Nunca programou? Comece pelo Web Dev Labs."
+    },
+    {
+      "slug": "dados-ia",
+      "label": "Dados e IA",
+      "hint": "Para trabalhar com dados ou entender o que acontece dentro da IA que você já usa."
+    },
+    {
+      "slug": "linguagens",
+      "label": "Linguagens",
+      "hint": "Já escolheu a sua? Vá direto. Na dúvida, comece por Python, que é fácil de ler."
+    }
+  ],
   "labs": [
     {
       "slug": "ai",
       "label": "AI Labs",
       "repo": "caramelotech/ai-labs",
       "branch": "main",
-      "notesDir": "notes"
-    },
-    {
-      "slug": "clojure",
-      "label": "Clojure Labs",
-      "repo": "caramelotech/clojure-labs",
-      "branch": "main",
-      "notesDir": "notes"
-    },
-    {
-      "slug": "java",
-      "label": "Java Labs",
-      "repo": "caramelotech/java-labs",
-      "branch": "main",
-      "notesDir": "notes"
-    },
-    {
-      "slug": "web-dev",
-      "label": "Web Dev Labs",
-      "repo": "caramelotech/web-dev-labs",
-      "branch": "main",
-      "notesDir": "notes"
-    },
-    {
-      "slug": "ruby",
-      "label": "Ruby Labs",
-      "repo": "caramelotech/ruby-labs",
-      "branch": "main",
-      "notesDir": "notes"
-    },
-    {
-      "slug": "data",
-      "label": "Data Labs",
-      "repo": "caramelotech/data-labs",
-      "branch": "main",
-      "notesDir": "notes"
-    },
-    {
-      "slug": "qa",
-      "label": "QA Labs",
-      "repo": "caramelotech/qa-labs",
-      "branch": "main",
-      "notesDir": "notes"
-    },
-    {
-      "slug": "go",
-      "label": "Go Labs",
-      "repo": "caramelotech/go-labs",
-      "branch": "main",
-      "notesDir": "notes"
-    },
-    {
-      "slug": "rust",
-      "label": "Rust Labs",
-      "repo": "caramelotech/rust-labs",
-      "branch": "main",
-      "notesDir": "notes"
+      "notesDir": "notes",
+      "area": "dados-ia",
+      "description": "Do funcionamento dos LLMs, os modelos por trás do ChatGPT, à engenharia de prompt e aos agentes de IA."
     },
     {
       "slug": "python",
       "label": "Python Labs",
       "repo": "caramelotech/python-labs",
       "branch": "main",
-      "notesDir": "notes"
+      "notesDir": "notes",
+      "area": "linguagens",
+      "description": "Da base da linguagem a APIs com FastAPI e Django."
+    },
+    {
+      "slug": "clojure",
+      "label": "Clojure Labs",
+      "repo": "caramelotech/clojure-labs",
+      "branch": "main",
+      "notesDir": "notes",
+      "area": "linguagens",
+      "description": "Programação funcional: coleções imutáveis, concorrência e testes."
+    },
+    {
+      "slug": "java",
+      "label": "Java Labs",
+      "repo": "caramelotech/java-labs",
+      "branch": "main",
+      "notesDir": "notes",
+      "area": "linguagens",
+      "description": "Da base da linguagem a APIs com Spring Boot prontas para produção."
+    },
+    {
+      "slug": "web-dev",
+      "label": "Web Dev Labs",
+      "repo": "caramelotech/web-dev-labs",
+      "branch": "main",
+      "notesDir": "notes",
+      "area": "web",
+      "description": "Do HTML e CSS ao React, APIs, bancos de dados e system design."
+    },
+    {
+      "slug": "ruby",
+      "label": "Ruby Labs",
+      "repo": "caramelotech/ruby-labs",
+      "branch": "main",
+      "notesDir": "notes",
+      "area": "linguagens",
+      "description": "Primeiros passos na linguagem e automação de testes."
+    },
+    {
+      "slug": "data",
+      "label": "Data Labs",
+      "repo": "caramelotech/data-labs",
+      "branch": "main",
+      "notesDir": "notes",
+      "area": "dados-ia",
+      "description": "Ciência, análise e engenharia de dados, com projetos para o portfólio."
+    },
+    {
+      "slug": "qa",
+      "label": "QA Labs",
+      "repo": "caramelotech/qa-labs",
+      "branch": "main",
+      "notesDir": "notes",
+      "area": "web",
+      "description": "Mentalidade de quem testa, TDD, BDD e automação com Playwright."
+    },
+    {
+      "slug": "go",
+      "label": "Go Labs",
+      "repo": "caramelotech/go-labs",
+      "branch": "main",
+      "notesDir": "notes",
+      "area": "linguagens",
+      "description": "Software simples, rápido e concorrente."
+    },
+    {
+      "slug": "rust",
+      "label": "Rust Labs",
+      "repo": "caramelotech/rust-labs",
+      "branch": "main",
+      "notesDir": "notes",
+      "area": "linguagens",
+      "description": "Desempenho e segurança de memória."
     },
     {
       "slug": "scala",
       "label": "Scala Labs",
       "repo": "caramelotech/scala-labs",
       "branch": "main",
-      "notesDir": "notes"
+      "notesDir": "notes",
+      "area": "linguagens",
+      "description": "Orientação a objetos e programação funcional com Scala 3, Cats e ZIO."
     }
   ]
 }

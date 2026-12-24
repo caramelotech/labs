@@ -16,7 +16,7 @@ labs (hub)                repositórios de conteúdo
 │   └── fetch-content.mjs          │   └── ...
 ├── src/content/docs/              └── sidebar.json  ← seções da sidebar (opcional)
 │   ├── index.mdx   (página inicial)
-│   └── 404.md
+│   └── 404.mdx
 └── .github/workflows/deploy.yml
 ```
 
@@ -24,7 +24,7 @@ No build, o script `scripts/fetch-content.mjs`:
 
 1. Lê `labs.config.json` e clona cada repositório de conteúdo
 2. Copia a pasta `notes/` de cada lab para `src/content/docs/<slug>/`
-3. Injeta o frontmatter mínimo exigido pelo Starlight: o `title` vem do primeiro `# H1` de cada nota (que é removido do corpo, pois o Starlight renderiza o título)
+3. Injeta o frontmatter mínimo exigido pelo Starlight: o `title` vem do primeiro `# H1` de cada nota (que é removido do corpo, pois o Starlight renderiza o título), e o `editUrl` aponta para o arquivo no GitHub
 4. Gera a sidebar a partir do `sidebar.json` de cada lab (ou automaticamente, se ausente)
 
 O deploy roda a cada push neste repositório e também via `repository_dispatch` (evento `content-update`), disparado pelos repositórios de conteúdo quando as notas mudam.
@@ -56,11 +56,15 @@ O deploy roda a cada push neste repositório e também via `repository_dispatch`
      "label": "Novo Lab",
      "repo": "caramelotech/novo-labs",
      "branch": "main",
-     "notesDir": "notes"
+     "notesDir": "notes",
+     "area": "linguagens",
+     "description": "O que a pessoa aprende, em uma frase."
    }
    ```
 
    O `slug` define o caminho na URL (`/labs/<slug>/`). Convenção: nome do repositório sem o sufixo `-labs` (ex: repo `ai-labs` → slug `ai` → `/labs/ai/`).
+
+   A página inicial mostra o lab com a `description`, no grupo indicado em `area` (o `slug` de um item de `areas`, no mesmo arquivo). Sem `area`, ele aparece em "Mais labs".
 
 4. No repositório de conteúdo, adicione o workflow `.github/workflows/notify-hub.yml` para rebuildar o site a cada push de notas (requer o secret `HUB_DISPATCH_TOKEN`, um fine-grained PAT com permissão `contents: read & write` neste repositório hub)
 
@@ -78,7 +82,7 @@ Para desenvolver usando clones locais dos labs (irmãos desta pasta), use:
 npm run fetch:local    # copia de ../<nome-do-repo> em vez de clonar
 ```
 
-O conteúdo buscado (`src/content/docs/<lab>/`, `labs-sidebar.generated.json`, `.labs-cache/`) é ignorado pelo git - apenas `index.mdx` e `404.md` são versionados.
+O conteúdo buscado (`src/content/docs/<lab>/`, `labs-sidebar.generated.json`, `.labs-cache/`) é ignorado pelo git - apenas `index.mdx` e `404.mdx` são versionados.
 
 ## Escrevendo notas (nos repositórios de conteúdo)
 
